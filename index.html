@@ -13,30 +13,34 @@
         box-sizing: border-box;
     }
 
-    body {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        font-family: 'Segoe UI', sans-serif;
-        background: linear-gradient(135deg, #ffe1ec, #e9ddff, #fff0f5);
-        color: #704b68;
-    }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe1ec, #e9ddff, #fff0f5);
+    color: #704b68;
+}
 
-    .card {
-        position: relative;
-        width: 90%;
-        max-width: 430px;
-        padding: 40px 28px;
-        text-align: center;
-        background: rgba(255, 255, 255, 0.8);
-        border: 2px solid white;
-        border-radius: 30px;
-        box-shadow: 0 15px 45px rgba(180, 120, 160, 0.2);
-        z-index: 2;
-        animation: appear 1s ease;
-    }
+.card {
+    position: relative;
+    width: 90%;
+    max-width: 430px;
+    margin: auto 0;
+    padding: 40px 28px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid white;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(180, 120, 160, 0.2);
+    z-index: 2;
+    animation: appear 1s ease;
+}
 
     @keyframes appear {
         from { opacity: 0; transform: translateY(30px); }
