@@ -13,7 +13,7 @@
         box-sizing: border-box;
     }
 
-body {
+    body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -140,6 +140,94 @@ body {
         z-index: 1;
     }
 
+/* Memories Gallery */
+.memories {
+    margin: 28px 0;
+}
+
+.memories h2 {
+    color: #d66c98;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.memory-subtitle {
+    font-size: 12px;
+    color: #ad8aab;
+    margin-bottom: 18px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.photo-item {
+    background: white;
+    padding: 7px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(180, 120, 160, 0.12);
+    transition: 0.3s;
+}
+
+.photo-item:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.photo-item img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.photo-item span {
+    display: block;
+    font-size: 11px;
+    color: #bd79a0;
+    padding: 8px 2px 3px;
+}
+
+/* Full-size photo viewer */
+.photo-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(45, 25, 45, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.photo-viewer.show {
+    display: flex;
+}
+
+.photo-viewer img {
+    max-width: 95%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 5px solid white;
+    border-radius: 15px;
+    animation: appear 0.3s ease;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: white;
+    color: #d66c98;
+    font-size: 25px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+}
+
     @keyframes floatUp {
         to {
             transform: translateY(-110vh) rotate(360deg);
@@ -168,6 +256,38 @@ body {
         and dedication have finally paid off.
         I'm so proud of you!
     </p>
+
+<!-- Our Memories -->
+<div class="memories">
+    <h2>Our Little Memories 📸</h2>
+    <p class="memory-subtitle">A few of my favorite moments with you ♡</p>
+
+    <div class="photo-gallery">
+        <div class="photo-item">
+            <img src="images/us1.jpg" alt="Our first memory"
+                 onclick="openPhoto(this)">
+            <span>My favorite person 💗</span>
+        </div>
+
+        <div class="photo-item">
+            <img src="images/us2.jpg" alt="Our happy moment"
+                 onclick="openPhoto(this)">
+            <span>My happy place 🌷</span>
+        </div>
+
+        <div class="photo-item">
+            <img src="images/us3.jpg" alt="Our special moment"
+                 onclick="openPhoto(this)">
+            <span>Always us 🥹</span>
+        </div>
+
+        <div class="photo-item">
+            <img src="images/us4.jpg" alt="Our beautiful memory"
+                 onclick="openPhoto(this)">
+            <span>More memories to come ✨</span>
+        </div>
+    </div>
+</div>
 
     <button onclick="openLetter()" id="letterBtn">
         Open Your Surprise 💌
@@ -206,6 +326,20 @@ body {
     <div class="footer">
         Made with love, just for you. ♡
     </div>
+</div>
+
+
+<!-- Picture Viewer -->
+<div class="photo-viewer" id="photoViewer"
+     onclick="closePhoto()">
+
+    <button class="close-viewer"
+            onclick="event.stopPropagation(); closePhoto()">
+        &times;
+    </button>
+
+    <img id="fullPhoto" src="" alt="Our memory"
+         onclick="event.stopPropagation()">
 </div>
 
 <script>
@@ -253,6 +387,28 @@ body {
 
         setTimeout(() => heart.remove(), 6000);
     }, 900);
+
+// Open a picture in full-size view
+function openPhoto(photo) {
+    const viewer = document.getElementById("photoViewer");
+    const fullPhoto = document.getElementById("fullPhoto");
+
+    fullPhoto.src = photo.src;
+    fullPhoto.alt = photo.alt;
+    viewer.classList.add("show");
+}
+
+// Close the picture viewer
+function closePhoto() {
+    document.getElementById("photoViewer").classList.remove("show");
+}
+
+// Close using the Escape key
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closePhoto();
+    }
+});
 </script>
 
 </body>
